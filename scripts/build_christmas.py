@@ -81,14 +81,14 @@ org = {"@type": "Organization", "@id": BASE + "/#org", "name": "Undomondo", "url
        "https://www.mixcloud.com/undomondo/", "https://soundcloud.com/undomondo",
        "https://undomondo.substack.com", "https://www.instagram.com/undomondo"]}
 ld = {"@context": "https://schema.org", "@graph": [org,
-    {"@type": "CollectionPage", "@id": URL, "url": URL, "name": "Christmas Mixes", "description": DESC,
+    {"@type": "CollectionPage", "@id": URL, "url": URL, "name": "Holiday Mixes: Christmas and New Year's Eve", "description": DESC,
      "inLanguage": "en", "publisher": {"@id": BASE + "/#org"},
      "primaryImageOfPage": URL + "img/og.jpg",
      "mainEntity": {"@type": "ItemList", "numberOfItems": len(ORDER), "itemListElement": [
          {"@type": "ListItem", "position": i + 1, "item": video(m)} for i, m in enumerate(ORDER)]}},
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Undomondo", "item": BASE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Christmas Mixes", "item": URL}]}]}
+        {"@type": "ListItem", "position": 2, "name": "Holiday Mixes", "item": URL}]}]}
 
 picker = "\n".join(
     f'<li><a href="#{m["slug"]}"><img src="img/{m["slug"]}-s.jpg" width="640" height="360" alt="">'
@@ -111,8 +111,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 nav a{text-decoration:none}nav a:hover{color:#FFB703}
 nav .logo{font:400 18px 'Dela Gothic One',sans-serif;letter-spacing:.02em}
 nav div{display:flex;gap:22px}
-h1{font:400 clamp(1.9rem,10.1vw,9.1rem)/.9 'Dela Gothic One',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:44px 0 30px}
-.intro{display:grid;gap:14px 48px;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;padding-bottom:44px}
+h1{font:400 clamp(2.2rem,12.4vw,11rem)/.9 'Dela Gothic One',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:44px 0 30px}
+.intro{display:grid;gap:14px 48px;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.45;max-width:44em;padding-bottom:44px}
 .pick{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(154px,1fr);gap:16px;overflow-x:auto;padding:4px 24px 40px;margin:0 -24px;scrollbar-width:thin;scrollbar-color:#F2EFE5 transparent}
 .pick a{display:block;text-decoration:none}
 .pick img{width:100%;height:auto;display:block;border:3px solid #F2EFE5;transition:transform .2s,box-shadow .2s}
@@ -160,7 +160,6 @@ footer p{max-width:46ch}
 footer a.big{font:400 clamp(1.5rem,3.4vw,2.5rem)/1.1 'Dela Gothic One',sans-serif;text-underline-offset:6px;text-decoration-thickness:4px}
 footer a.big:hover{color:#FFB703}
 @media(min-width:960px){
- .intro{grid-template-columns:1fr 1fr}
  .mix{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;padding:72px 0}
  .show{position:sticky;top:28px;align-self:start}
  .flip .show{order:2}.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
@@ -193,7 +192,7 @@ page = f'''<!DOCTYPE html>
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="undomondo">
-<meta property="og:title" content="Christmas Mixes by Undomondo">
+<meta property="og:title" content="Holiday Mixes by Undomondo: Christmas &amp; New Year's Eve">
 <meta property="og:description" content="{e(DESC)}">
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{URL}img/og.jpg">
@@ -209,10 +208,9 @@ page = f'''<!DOCTYPE html>
 <body>
 <header class="top snow"><div class="wrap">
 <nav><a class="logo" href="/">Undomondo</a><div><a href="/archive/">Archive</a><a href="https://undomondo.substack.com">Newsletter</a></div></nav>
-<h1>Christmas Mixes</h1>
+<h1>Holiday Mixes</h1>
 <div class="intro">
-<p>I've been making Christmas mixes since 2007, some of them for Dinamo FM in Istanbul. They're for people who love this time of year and can't take the same ten songs again.</p>
-<p>Old carols, jazz, exotica, brass bands, reggae and cumbia, with a full tracklist for each mix. The New Year's Eve ones are at the bottom. Press play and go do the cooking.</p>
+<p>Christmas mixes and NYE mixes since 2007... Old carols, classical, jazz, exotica, brass bands, reggae, cumbia, samba, boleros, you name it. Press play and go do the cooking!</p>
 </div>
 <ul class="pick" aria-label="All mixes">
 {picker}
